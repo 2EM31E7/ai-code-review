@@ -130,7 +130,7 @@ public class OpenAiCodeReview {
 
         System.out.println("Changes have been pushed to the repository.");
 
-        return "https://github.com/2EM31E7/ai-coderReview-log.git/blob/main/" + dateFolderName + "/" + fileName;
+        return "https://github.com/2EM31E7/ai-coderReview-log/blob/main/" + dateFolderName + "/" + fileName;
     }
 
     private static String generateRandomString(int length) {
