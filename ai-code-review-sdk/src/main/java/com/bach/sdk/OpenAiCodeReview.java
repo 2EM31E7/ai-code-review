@@ -3,8 +3,10 @@ package com.bach.sdk;
 import com.alibaba.fastjson2.JSON;
 import com.bach.sdk.domain.model.ChatCompletionRequest;
 import com.bach.sdk.domain.model.ChatCompletionSyncResponse;
+import com.bach.sdk.domain.model.Message;
 import com.bach.sdk.domain.model.Model;
 import com.bach.sdk.types.utils.BearerTokenUtils;
+import com.bach.sdk.types.utils.WXAccessTokenUtils;
 import org.eclipse.jgit.api.Git;
 import org.eclipse.jgit.transport.UsernamePasswordCredentialsProvider;
 
@@ -16,6 +18,7 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
 import java.util.Random;
+import java.util.Scanner;
 import java.util.logging.SimpleFormatter;
 
 /**
@@ -54,7 +57,9 @@ public class OpenAiCodeReview {
         System.out.println("code review：" + log);
 
         //3.写入评审日志
-        writeLog(token,log);
+        String logUrl = writeLog(token, log);
+        System.out.println("pushMessage：" + logUrl);
+        pushMessage(logUrl);
     }
     private static String codeReview(String diffCode) throws Exception {
         String apiKeySecret = "edfbc1e0b7a04e269bd9293ea3904251.8JqJrWrMkvWCqAGA";
@@ -137,5 +142,39 @@ public class OpenAiCodeReview {
         }
         return sb.toString();
     }
+    private static void pushMessage(String logUrl) {
+        String accessToken = WXAccessTokenUtils.getAccessToken();
+        System.out.println(accessToken);
 
+        Message message = new Message();
+        message.put("project", "big-market");
+        message.put("review", logUrl);
+        message.setUrl(logUrl);
+
+        String url = String.format("https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=%s", accessToken);
+        sendPostRequest(url, JSON.toJSONString(message));
+    }
+
+    private static void sendPostRequest(String urlString, String jsonBody) {
+        try {
+            URL url = new URL(urlString);
+            HttpURLConnection conn = (HttpURLConnection) url.openConnection();
+            conn.setRequestMethod("POST");
+            conn.setRequestProperty("Content-Type", "application/json; utf-8");
+            conn.setRequestProperty("Accept", "application/json");
+            conn.setDoOutput(true);
+
+            try (OutputStream os = conn.getOutputStream()) {
+                byte[] input = jsonBody.getBytes(StandardCharsets.UTF_8);
+                os.write(input, 0, input.length);
+            }
+
+            try (Scanner scanner = new Scanner(conn.getInputStream(), StandardCharsets.UTF_8)) {
+                String response = scanner.useDelimiter("\\A").next();
+                System.out.println(response);
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
 }
