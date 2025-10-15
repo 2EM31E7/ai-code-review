@@ -26,7 +26,7 @@ import java.util.logging.SimpleFormatter;
 public class OpenAiCodeReview {
     public static void main(String[] args) throws Exception {
         System.out.println("openai 代码评审，测试执行");
-        String token = System.getenv("GITHUB_TOKEN");
+        String token = System.getenv("GITHUB_TOKEN"); //访问操作系统的环境变量
         if (null == token || token.isEmpty()) {
             throw new RuntimeException("token is null");
         }
