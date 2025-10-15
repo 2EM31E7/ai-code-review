@@ -5,8 +5,8 @@ import java.util.Map;
 
 public class Message {
 
-    private String touser = "or0Ab6ivwmypESVp_bYuk92T6SvU";
-    private String template_id = "GLlAM-Q4jdgsktdNd35hnEbHVam2mwsW2YWuxDhpQkU";
+    private String touser = "ojr3r1-JwSvXpQqh7ZdLkKDg5fko";
+    private String template_id = "XHdQRghXrcXKzRDEAufoO6nOhTxwusgQWhEVhW-VqJs";
     private String url = "https://weixin.qq.com";
     private Map<String, Map<String, String>> data = new HashMap<>();
 

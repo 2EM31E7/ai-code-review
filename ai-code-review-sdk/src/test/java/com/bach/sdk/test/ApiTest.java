@@ -86,6 +86,7 @@ public class ApiTest {
         Message message = new Message();
         message.put("project","龙勇");
         message.put("review","快跑快跑快跑快跑快跑快跑");
+        System.out.println("千万别执行test_wx");
 
         String url = String.format("https://api.weixin.qq.com/cgi-bin/message/template/send?access_token=%s", accessToken);
         sendPostRequest(url, JSON.toJSONString(message));
