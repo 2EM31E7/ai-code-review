@@ -41,7 +41,7 @@ public class OpenAiCodeReview {
         String log = codeReview(diffCode.toString());
         System.out.println("code review：" + log);
     }
-    public static String codeReview(String diffCode1) throws Exception {
+    public static String codeReview(String diffCode) throws Exception {
         String apiKeySecret = "edfbc1e0b7a04e269bd9293ea3904251.8JqJrWrMkvWCqAGA";
         String token = BearerTokenUtils.getToken(apiKeySecret);
 
@@ -59,7 +59,7 @@ public class OpenAiCodeReview {
                 + "\"messages\": ["
                 + "    {"
                 + "        \"role\": \"user\","
-                + "        \"content\": \"你是一个高级编程架构师，精通各类场景方案、架构设计和编程语言请，请您根据git diff记录，对代码做出评审。代码为: " + diffCode1 + "\""
+                + "        \"content\": \"你是一个高级编程架构师，精通各类场景方案、架构设计和编程语言请，请您根据git diff记录，对代码做出评审。代码为: " + diffCode + "\""
                 + "    }"
                 + "]"
                 + "}";
