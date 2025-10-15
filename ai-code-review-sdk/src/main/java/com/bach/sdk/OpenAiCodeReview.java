@@ -44,7 +44,7 @@ public class OpenAiCodeReview {
         String log = codeReview(diffCode.toString());
         System.out.println("code review：" + log);
     }
-    public static String codeReview(String diffCode) throws Exception {
+    private static String codeReview(String diffCode) throws Exception {
         String apiKeySecret = "edfbc1e0b7a04e269bd9293ea3904251.8JqJrWrMkvWCqAGA";
         String token = BearerTokenUtils.getToken(apiKeySecret);
 
