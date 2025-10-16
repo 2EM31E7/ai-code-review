@@ -13,7 +13,7 @@ public class ApiTest {
 
     @Test
     public void test() {
-        System.out.println(Integer.parseInt("我见过龙"));
+        System.out.println(Integer.parseInt("12312"));
 
     }
 
